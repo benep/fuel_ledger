@@ -74,6 +74,7 @@ async def test_without_recorder_there_is_no_history(hass: HomeAssistant, freezer
     result = await diagnostics.async_get_config_entry_diagnostics(hass, entry)
     json.dumps(result)  # the download is JSON
 
+    assert next(iter(result)) == "notice"  # the first thing in the file
     assert result["loaded"] is True
     assert result["inputs"][RUNTIME]["state"] == "100.0"
     assert result["history"] is None

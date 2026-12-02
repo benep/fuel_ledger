@@ -25,11 +25,17 @@ _LOGGER = logging.getLogger(__name__)
 HISTORY = timedelta(days=7)
 # A power meter may report every second: of an entity with more rows, the latest are kept.
 MAX_ROWS = 50_000
+# The first thing in the file: Home Assistant downloads it without asking, so this is the only place to say it.
+NOTICE = (
+    "This file contains your deliveries and what your burner and tanks recorded over the last 7 days, which shows "
+    "when you heated. Do not attach it to a public issue or post; share it only in a private way."
+)
 
 
 async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: FuelLedgerConfigEntry) -> dict[str, Any]:
     integration = await async_get_integration(hass, DOMAIN)
     result: dict[str, Any] = {
+        "notice": NOTICE,
         "versions": {DOMAIN: str(integration.version), "home_assistant": HA_VERSION},
         "data": dict(entry.data),
         "options": dict(entry.options),

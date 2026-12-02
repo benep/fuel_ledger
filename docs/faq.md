@@ -88,6 +88,9 @@
 
 ??? question "Something is wrong. What should I send?"
 
-    [Open an issue](https://github.com/benep/fuel_ledger/issues) and attach the **diagnostics**: on the integration
-    page, the three dots, **Download diagnostics**. It contains your setup, the current state of the entities Fuel
-    Ledger reads and its books (deliveries, readings, counters), nothing else.
+    [Open an issue](https://github.com/benep/fuel_ledger/issues) and describe what is wrong.
+
+    Please do **not** attach the **diagnostics** to the issue. They contain your setup, the books of Fuel Ledger
+    (deliveries with prices, readings, counters), and what the entities it reads and its own sensors recorded over the
+    last 7 days. That shows when you heated. If they are needed, we share them only in a private way. You find them
+    on the integration page, the three dots, **Download diagnostics**.

@@ -35,16 +35,12 @@ body:
       placeholder: "0.1.0"
     validations:
       required: true
-  - type: textarea
-    id: diagnostics
+  - type: markdown
     attributes:
-      label: Diagnostics
-      description: >-
-        On the integration page, the three dots, **Download diagnostics**, then drag the file here. It contains your
-        setup, the current state of the entities Fuel Ledger reads and its books (deliveries, readings, counters),
-        nothing else.
-    validations:
-      required: true
+      value: >-
+        **Diagnostics:** please do not attach them here. They contain your deliveries and what your burner and tanks
+        recorded over the last 7 days, which shows when you heated. If they are needed, we share them only in a
+        private way.
   - type: textarea
     id: logs
     attributes:

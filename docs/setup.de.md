@@ -38,7 +38,7 @@ Woher kommt der Verbrauch? Wähle **eine** Entität, die beste, die du hast:
 | Du hast | Wähle | Wie Fuel Ledger es nutzt |
 |---|---|---|
 | Einen Ölzähler | Seinen Zählerstand in L oder m³ | Gemessen, gerechnet wird nichts. Überspringt die Düse. |
-| Einen Laufzeitzähler des Brenners | Den Zähler in Stunden, Minuten oder Sekunden | Laufzeit × Düse. Zählt weiter, auch wenn Home Assistant nicht läuft. |
+| Einen Laufzeitzähler des Brenners | Den Zähler in Stunden, Minuten oder Sekunden | Laufzeit × Düse. Zählt er im Gerät selbst, holt er die Zeit nach, in der Home Assistant nicht lief. |
 | Einen Binärsensor, der *an* ist, solange der Brenner läuft | Den Binärsensor | Fuel Ledger zählt die Laufzeit selbst. |
 | Nur die Leistung der Heizung | Den Leistungssensor in W | Fuel Ledger findet darin den Brenner (nächster Schritt). |
 
@@ -54,6 +54,9 @@ Brenner, die Ölvorwärmung und jede Pumpe.
       andere), oft als *Brenner aktiv* oder *Brennerstunden*.
     - **Von einer Messsteckdose:** Hängt der Kessel an einer, die Leistung misst, wähle direkt ihren Leistungssensor.
       Fuel Ledger findet den Brenner darin, ganz ohne Helfer.
+    - **Von einem Shelly mit Skript:** Ein Shelly, der die Leistung des Kessels misst, kann mit einem kleinen Skript
+      die Brennerstunden selbst zählen. Der Zähler läuft dann weiter, solange die Heizung Strom hat, auch während
+      Home Assistant neu startet. Die Leistungsmessung des Shelly ergänzt du dann unter **Genauer**.
     - **Von einem Binärsensor am Brenner**, zum Beispiel einem Vibrations- oder Lichtsensor am Flammenfenster.
 
 ## Schritt 3: Hinter der Leistungsmessung

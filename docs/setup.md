@@ -37,7 +37,7 @@ Where does the consumption come from? Choose **one** entity, the best you have:
 | You have | Choose | How Fuel Ledger uses it |
 |---|---|---|
 | An oil meter | Its reading in L or m³ | Measured, nothing is calculated. Skips the nozzle. |
-| A run time counter of the burner | The counter in hours, minutes or seconds | Run time × nozzle. Keeps counting while Home Assistant is down. |
+| A run time counter of the burner | The counter in hours, minutes or seconds | Run time × nozzle. If it counts in the device itself, it catches up on the time Home Assistant was down. |
 | A binary sensor *on* while the burner runs | The binary sensor | Fuel Ledger counts the run time itself. |
 | Only the power of the heating | The power sensor in W | Fuel Ledger finds the burner in it (next step). |
 
@@ -53,6 +53,9 @@ each pump.
       and others), often as *burner active* or *burner hours*.
     - **From a smart plug:** if the boiler is plugged into one that measures power, choose the power sensor itself.
       Fuel Ledger finds the burner in it, no helper needed.
+    - **From a Shelly with a script:** a Shelly that measures the boiler's power can count the burner hours itself
+      with a small script. The counter then goes on as long as the heating has power, also while Home Assistant
+      restarts. Add the Shelly's power meter under **More accurate**.
     - **From a binary sensor on the burner**, for example a vibration or light sensor on the flame window.
 
 ## Step 3: Behind the power meter

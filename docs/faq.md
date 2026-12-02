@@ -56,6 +56,22 @@
     On purpose. A new heating value, price, factor or efficiency counts from the moment it is set. What was counted
     stays, so the Energy dashboard never jumps.
 
+??? question "What happens on a restart or a power cut?"
+
+    Fuel Ledger keeps its books: nothing jumps, and nothing is counted twice. Whether the time in between is missing
+    depends on the input:
+
+    | Input | While Home Assistant is down |
+    |---|---|
+    | **Oil meter**, **run time counter in the device** (in the boiler, or by a script on a Shelly) | Keeps counting. Fuel Ledger books the increase after the start. |
+    | **Burner on/off**, **power of the heating**, a counter that Home Assistant keeps itself (a helper) | Counts nothing. If the burner runs in that time, it is missing. If it is already running at the start, it counts from the start. |
+
+    After a power cut, the heating usually runs again while Home Assistant is still starting. With an on/off sensor,
+    those minutes are missing. If you want no gaps, use a counter that counts in the device. A Shelly that measures
+    the boiler's power can do that with a small script: it counts the burner hours as long as the heating has power.
+    Choose that counter as the input and add the power meter under **More accurate**, then you also get the sensors
+    for the pumps.
+
 ??? question "Can I see the heat per room?"
 
     Not with Fuel Ledger alone. Its sister integration [Heat Ledger](https://benep.github.io/heat_ledger/) splits the

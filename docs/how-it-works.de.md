@@ -36,7 +36,7 @@ Fuel Ledger zählt die Laufzeit aus dem, was du ihm gibst:
 | Eingang | Wie die Laufzeit ermittelt wird |
 |---|---|
 | **Ölzähler** | Gar nicht nötig: Der Zähler misst Liter. |
-| **Brennerlaufzeit** | Der Zuwachs des Zählers. Er zählt weiter, auch wenn Home Assistant nicht läuft. |
+| **Brennerlaufzeit** | Der Zuwachs des Zählers. Zählt er im Gerät selbst (im Kessel, oder per Skript auf einem Shelly), holt er die Zeit nach, in der Home Assistant nicht lief. |
 | **Brenner an/aus** | Fuel Ledger zählt die Zeit, in der der Sensor an ist, abzüglich der **Vorbelüftung** jedes Starts (der Sekunden, in denen das Gebläse läuft, bevor Öl brennt). |
 | **Leistung der Heizung** | Der Brenner wird in der Leistung erkannt, siehe unten. Dann wie bei an/aus. |
 
@@ -45,8 +45,10 @@ Fuel Ledger zählt die Laufzeit aus dem, was du ihm gibst:
     Ein Laufzeitzähler oder Ölzähler wird so gelesen, wie Home Assistant jeden Zähler liest: Ein Anstieg zählt, ein
     Abfall auf viel weniger (unter 90 %) ist ein neuer Zähler ab 0, ein kleiner Abfall wird zurückgehalten, bis der
     Zähler ihn wieder aufgeholt hat. Eine Ausnahme: Ein Gerät, das nach einem Neustart kurz 0 meldet und dann wieder
-    seinen alten Stand, gilt nicht als neuer Zähler. Solange ein Sensor nicht verfügbar ist, wird nichts gezählt; ein
-    Laufzeitzähler holt das von selbst auf, ein An/aus-Sensor oder eine Leistungsmessung kann das nicht.
+    seinen alten Stand, gilt nicht als neuer Zähler. Solange ein Sensor nicht verfügbar ist, wird nichts gezählt. Ein
+    Laufzeitzähler, der im Gerät zählt, holt das von selbst auf. Ein An/aus-Sensor, eine Leistungsmessung oder ein
+    Zähler, den Home Assistant selbst führt (ein Helfer), kann das nicht, siehe
+    [Häufige Fragen](faq.md#die-zahlen).
 
 ## Die Leistungsmessung: Brenner und Pumpen aus einer Zahl
 

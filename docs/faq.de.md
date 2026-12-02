@@ -58,6 +58,22 @@
     Mit Absicht. Ein neuer Heizwert, Preis, Faktor oder Wirkungsgrad gilt ab dem Moment, in dem er gesetzt wird. Was
     gezählt wurde, bleibt, also springt das Energie-Dashboard nie.
 
+??? question "Was passiert bei einem Neustart oder Stromausfall?"
+
+    Fuel Ledger behält seine Bücher: Es springt nichts, und nichts wird doppelt gezählt. Ob die Zeit dazwischen
+    fehlt, hängt vom Eingang ab:
+
+    | Eingang | Während Home Assistant nicht läuft |
+    |---|---|
+    | **Ölzähler**, **Laufzeitzähler im Gerät** (im Kessel, oder per Skript auf einem Shelly) | Zählt weiter. Fuel Ledger bucht den Zuwachs nach dem Start. |
+    | **Brenner an/aus**, **Leistung der Heizung**, ein Zähler, den Home Assistant selbst führt (ein Helfer) | Zählt nichts. Läuft der Brenner in dieser Zeit, fehlt sie. Läuft er beim Start schon, zählt er ab dem Start. |
+
+    Nach einem Stromausfall läuft die Heizung meist schon wieder, während Home Assistant noch startet. Mit einem
+    An/aus-Sensor fehlen dann diese Minuten. Willst du keine Lücken, nimm einen Zähler, der im Gerät zählt. Ein Shelly,
+    der die Leistung des Kessels misst, kann das mit einem kleinen Skript: Er zählt die Brennerstunden, solange die
+    Heizung Strom hat. Wähle diesen Zähler als Eingang und ergänze die Leistungsmessung unter **Genauer**, dann
+    bekommst du auch die Sensoren für die Pumpen.
+
 ??? question "Kann ich die Wärme pro Raum sehen?"
 
     Mit Fuel Ledger allein nicht. Die Schwester-Integration [Heat Ledger](https://benep.github.io/heat_ledger/de/)

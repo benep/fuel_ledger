@@ -34,7 +34,7 @@ Fuel Ledger counts the run time from what you give it:
 | Input | How the run time is found |
 |---|---|
 | **Oil meter** | Not needed: the meter measures litres. |
-| **Burner run time** | The counter's increase. It keeps counting while Home Assistant is down. |
+| **Burner run time** | The counter's increase. If it counts in the device itself (in the boiler, or by a script on a Shelly), it catches up on the time Home Assistant was down. |
 | **Burner on/off** | Fuel Ledger counts the time the sensor is on, minus the **prepurge** of each start (the seconds the fan runs before any oil burns). |
 | **Power of the heating** | The burner is recognised in the power, see below. Then like on/off. |
 
@@ -43,8 +43,9 @@ Fuel Ledger counts the run time from what you give it:
     A run time counter or oil meter is read the way Home Assistant reads any counter: an increase counts, a drop to
     much less (below 90 %) is a new counter from 0, a small drop is held back until the counter has made up for it.
     One exception: a device that reports 0 for a moment after a restart and then its old reading again is not taken
-    for a new counter. While a sensor is unavailable, nothing is counted; a run time counter catches up by itself,
-    an on/off sensor or a power meter cannot.
+    for a new counter. While a sensor is unavailable, nothing is counted. A run time counter that counts in the device
+    catches up by itself. An on/off sensor, a power meter or a counter that Home Assistant keeps itself (a helper)
+    cannot, see [Questions](faq.md#the-numbers).
 
 ## The power meter: burner and pumps from one number
 

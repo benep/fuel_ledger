@@ -108,5 +108,6 @@
 
     Please do **not** attach the **diagnostics** to the issue. They contain your setup, the books of Fuel Ledger
     (deliveries with prices, readings, counters), and what the entities it reads and its own sensors recorded over the
-    last 7 days. That shows when you heated. If they are needed, we share them only in a private way. You find them
-    on the integration page, the three dots, **Download diagnostics**.
+    last days: as many as the recorder of Home Assistant keeps (10 by default), up to 30. That shows when you heated.
+    If they are needed, we share them only in a private way. You find them on the integration page, the three dots,
+    **Download diagnostics**.

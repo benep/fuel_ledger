@@ -39,7 +39,7 @@ body:
     attributes:
       value: >-
         **Diagnostics:** please do not attach them here. They contain your deliveries and what your burner and tanks
-        recorded over the last 7 days, which shows when you heated. If they are needed, we share them only in a
+        recorded over the last days (up to 30), which shows when you heated. If they are needed, we share them only in a
         private way.
   - type: textarea
     id: logs

@@ -22,13 +22,15 @@ from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
-HISTORY = timedelta(days=7)
+# As many days as the recorder keeps (10 unless set otherwise), at most this many: the file grows with every day.
+MAX_DAYS = 30
 # A power meter may report every second: of an entity with more rows, the latest are kept.
 MAX_ROWS = 50_000
 # The first thing in the file: Home Assistant downloads it without asking, so this is the only place to say it.
 NOTICE = (
-    "This file contains your deliveries and what your burner and tanks recorded over the last 7 days, which shows "
-    "when you heated. Do not attach it to a public issue or post; share it only in a private way."
+    "This file contains your deliveries and what your burner and tanks recorded over the last days (as many as your "
+    f"recorder keeps, up to {MAX_DAYS}), which shows when you heated. Do not attach it to a public issue or post; "
+    "share it only in a private way."
 )
 
 
@@ -80,15 +82,17 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: FuelLed
 
 
 async def _async_history(hass: HomeAssistant, entry: FuelLedgerConfigEntry, inputs: list[str]) -> dict[str, Any] | None:
-    """The recorded states of the inputs and of Fuel Ledger's own entities over the last HISTORY, every change as
-    [time in seconds since 1970 (UTC), state], and when Home Assistant started meanwhile. None without the recorder;
-    a failure is reported in the download instead of failing it."""
+    """The recorded states of the inputs and of Fuel Ledger's own entities over the days the recorder keeps (at most
+    MAX_DAYS), every change as [time in seconds since 1970 (UTC), state], and when Home Assistant started meanwhile.
+    None without the recorder; a failure is reported in the download instead of failing it."""
     if "recorder" not in hass.config.components:
         return None
     from homeassistant.components.recorder import get_instance, history
 
+    instance = get_instance(hass)
+    days = min(instance.keep_days, MAX_DAYS)
     end = dt_util.utcnow()
-    start = end - HISTORY
+    start = end - timedelta(days=days)
     own = [e.entity_id for e in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)]
     entity_ids = sorted({*inputs, *own})
 
@@ -96,7 +100,6 @@ async def _async_history(hass: HomeAssistant, entry: FuelLedgerConfigEntry, inpu
         # Every change with the state at the start; no attributes, the ledger reads none.
         return history.get_significant_states(hass, start, end, entity_ids, None, True, False, False, True)
 
-    instance = get_instance(hass)
     try:
         states = await instance.async_add_executor_job(read)
         starts = await instance.async_add_executor_job(_recorder_starts, hass, start)
@@ -105,6 +108,7 @@ async def _async_history(hass: HomeAssistant, entry: FuelLedgerConfigEntry, inpu
         return {"error": repr(err)}
     truncated = {entity_id: len(found) - MAX_ROWS for entity_id, found in states.items() if len(found) > MAX_ROWS}
     return {
+        "days": days,
         "start": start.isoformat(),
         "end": end.isoformat(),
         "home_assistant_starts": [dt_util.utc_from_timestamp(t).isoformat() for t in starts],

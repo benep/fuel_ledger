@@ -110,7 +110,8 @@
     [Eröffne ein Issue](https://github.com/benep/fuel_ledger/issues) und beschreib, was nicht stimmt.
 
     Hänge die **Diagnosedaten** bitte **nicht** an das Issue. Sie enthalten deine Einrichtung, die Bücher von Fuel
-    Ledger (Lieferungen mit Preisen, Peilungen, Zähler) und den Verlauf der letzten 7 Tage: der Entitäten, die Fuel
-    Ledger liest, und seiner eigenen Sensoren. Daraus lässt sich ablesen, wann bei dir geheizt wurde. Werden sie
-    gebraucht, teilen wir sie nur über einen privaten Weg. Du findest sie auf der Seite der Integration unter den drei
-    Punkten, **Diagnosedaten herunterladen**.
+    Ledger (Lieferungen mit Preisen, Peilungen, Zähler) und den Verlauf der letzten Tage, so viele der Recorder von Home
+    Assistant hält (standardmäßig 10), höchstens 30: der Entitäten, die Fuel Ledger liest, und seiner eigenen
+    Sensoren. Daraus lässt sich ablesen, wann bei dir geheizt wurde. Werden sie gebraucht, teilen wir sie nur über
+    einen privaten Weg. Du findest sie auf der Seite der Integration unter den drei Punkten, **Diagnosedaten
+    herunterladen**.

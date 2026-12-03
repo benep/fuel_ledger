@@ -101,6 +101,23 @@ async def test_history_of_the_inputs_and_the_own_entities(
     assert own <= set(history["states"])
     assert history["home_assistant_starts"]
     assert history["truncated"] == {}
+    assert history["days"] == recorder_mock.keep_days  # 10 unless set otherwise
+
+
+async def test_history_covers_what_the_recorder_keeps_up_to_a_month(
+    recorder_mock: Recorder, hass: HomeAssistant, freezer: FrozenDateTimeFactory, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    freezer.move_to(START)
+    hass.states.async_set(RUNTIME, "99.0", {"unit_of_measurement": "h"})
+    entry = await setup(hass)
+    monkeypatch.setattr(recorder_mock, "keep_days", 3)
+    history = (await diagnostics.async_get_config_entry_diagnostics(hass, entry))["history"]
+    assert history["days"] == 3
+    assert datetime.fromisoformat(history["end"]) - datetime.fromisoformat(history["start"]) == timedelta(days=3)
+
+    monkeypatch.setattr(recorder_mock, "keep_days", 365)
+    history = (await diagnostics.async_get_config_entry_diagnostics(hass, entry))["history"]
+    assert history["days"] == diagnostics.MAX_DAYS
 
 
 async def test_an_entity_with_too_many_rows_keeps_the_latest(

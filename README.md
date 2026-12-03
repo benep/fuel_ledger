@@ -102,7 +102,7 @@ Fuel Ledger is in **beta**.
 - [Questions](https://benep.github.io/fuel_ledger/faq/) answers the common ones.
 - Something is wrong, or the numbers look odd? [Open an issue](https://github.com/benep/fuel_ledger/issues) and
   describe it. Please do not attach the **diagnostics** there: they contain your deliveries and what your burner and
-  tanks recorded over the last 7 days. If they are needed, we share them only in a private way.
+  tanks recorded over the last days (up to 30). If they are needed, we share them only in a private way.
 
 ## For developers
 
